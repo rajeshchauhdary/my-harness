@@ -306,7 +306,7 @@ async def solve(session):
               messages=marked(messages),
               tools=TOOLS,
               tool_choice="none" if wrap_up else "auto",
-              reasoning_effort=EFFORT,
+              **({"reasoning_effort": EFFORT} if EFFORT and EFFORT.lower() not in {"none", "off", "false", "0"} and "qwen2.5" not in MODEL.lower() else {}),
               max_completion_tokens=MAX_OUTPUT_TOKENS,
           ),
           None if left is None or wrap_up else left - WRAP_UP_SEC,
